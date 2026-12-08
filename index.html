@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEMON ROLL // Geometry Dash</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--bg:#090d1b;--panel:#111a30;--cyan:#34e7ff;--purple:#a66bff;--muted:#91a5c8;--green:#51f6a4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5f8ff;background:radial-gradient(ellipse at 50% -20%,#263d78 0,transparent 55%),linear-gradient(145deg,#080c18,#10152b 60%,#090d1b);font-family:Rajdhani,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#5470a522 1px,transparent 1px),linear-gradient(90deg,#5470a522 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+header{max-width:1100px;margin:auto;padding:28px 22px 10px;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font:900 clamp(18px,4vw,27px) Orbitron;letter-spacing:2px;text-shadow:0 0 18px #36dfff88}.brand span{color:var(--cyan)}.tag{color:var(--muted);font:700 11px Orbitron;letter-spacing:2px}
+main{max-width:1100px;margin:20px auto;padding:0 22px 50px}.hero{text-align:center;margin:25px 0 28px}.hero h1{font:900 clamp(27px,6vw,48px) Orbitron;margin:0 0 10px;letter-spacing:1px}.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px #34e7ff66}.hero p{color:var(--muted);font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px}.panel{background:linear-gradient(145deg,#17233fdd,#0e162bdd);border:1px solid #536caa55;border-radius:20px;box-shadow:0 18px 55px #0006,inset 0 1px #ffffff12;padding:22px;position:relative;overflow:hidden}.panel:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:20px;background:linear-gradient(120deg,#ffffff08,transparent 35%)}
+.result-panel{min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.cube{width:100px;height:100px;border:3px solid var(--cyan);border-radius:18px;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 24px #34e7ff55,inset 0 0 22px #34e7ff22;transform:rotate(0);transition:.3s}.cube svg{width:65px;height:65px;filter:drop-shadow(0 0 8px #34e7ff)}.rolling .cube{animation:spin .65s linear infinite}@keyframes spin{to{transform:rotate(360deg) scale(.92)}}
+.kicker{font:700 11px Orbitron;letter-spacing:3px;color:var(--muted)}.level-name{font:900 clamp(24px,5vw,39px) Orbitron;margin:10px 0 5px;overflow-wrap:anywhere}.creator{font-size:18px;color:var(--muted)}.difficulty{font:800 13px Orbitron;letter-spacing:2px;padding:8px 14px;border-radius:99px;margin:12px 0;background:#ffffff12;border:1px solid currentColor}.stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:15px}.stats b{color:#fff}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}.btn{border:0;border-radius:12px;padding:14px 22px;font:900 13px Orbitron;letter-spacing:1px;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.primary{color:#07111d;background:linear-gradient(100deg,var(--cyan),#8d8cff);box-shadow:0 8px 28px #34e7ff33}.secondary{color:#dce7ff;background:#26375c;border:1px solid #6077ad66}.side{display:flex;flex-direction:column;gap:18px}.progress-big{font:900 45px Orbitron;color:var(--green);margin:7px 0}.bar{height:10px;border-radius:20px;background:#263451;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 14px #51f6a4;transition:width .4s}.hint{color:var(--muted);font-size:15px;line-height:1.45}.entry{display:flex;gap:8px;margin-top:13px}.entry input{width:100%;min-width:0;background:#080f20;border:1px solid #526b9c;color:white;border-radius:10px;padding:12px;font:700 18px Orbitron;outline:none}.entry input:focus{border-color:var(--cyan)}.history-head{display:flex;justify-content:space-between;align-items:center}.history{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:300px;overflow:auto}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff0d}.item small{display:block;color:var(--muted)}.item strong{font:700 12px Orbitron}.empty{color:var(--muted);text-align:center;padding:22px 5px}.foot{color:#6e83aa;text-align:center;font-size:13px;margin:22px 0 0}.notice{font-size:13px;color:#8da2c7;margin-top:12px;line-height:1.4}.error{color:#ff879d}.easy{color:#51f6a4}.medium{color:#ffce5c}.hard{color:#ff8b4b}.insane{color:#c08cff}.extreme{color:#ff557c}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.result-panel{min-height:380px}header{padding-top:20px}.tag{display:none}}
+</style></head>
+<body>
+<header><div class="brand">GD <span>DEMON</span> ROLL</div><div class="tag">RANDOM LEVEL CHALLENGE</div></header>
+<main><section class="hero"><h1>ROLL YOUR <em>DEMON</em></h1><p>Каждый новый уровень — +1% к твоей цели</p></section>
+<div class="grid">
+<section class="panel result-panel" id="result">
+<div class="cube" id="cube"><svg viewBox="0 0 100 100" fill="none"><path d="M16 16H84V84H16z" stroke="#34e7ff" stroke-width="8"/><path d="M31 38h12v12H31zM57 38h12v12H57zM35 66h30" stroke="#34e7ff" stroke-width="7"/></svg></div>
+<div class="kicker" id="state">READY PLAYER?</div><div class="level-name" id="name">ТВОЙ ДЕМОН ЖДЁТ</div><div class="creator" id="creator">Нажми ROLL DEMON, чтобы начать</div><div id="diff" class="difficulty">??? DEMON</div>
+<div class="stats" id="stats"><span>Уровень: <b>—</b></span><span>Цель: <b>1%</b></span></div>
+<div class="actions"><button class="btn primary" id="roll">▶ ROLL DEMON</button><button class="btn secondary" id="open" disabled>ОТКРЫТЬ УРОВЕНЬ ↗</button></div>
+<div class="notice" id="message">Подгружаем уровни из каталога Geometry Dash при каждом ролле.</div>
+</section>
+<aside class="side">
+<section class="panel"><div class="kicker">ТВОЯ ТЕКУЩАЯ ЦЕЛЬ</div><div class="progress-big" id="target">1%</div><div class="bar"><span id="bar"></span></div><div class="hint" id="progressText">Сначала получи 1% на первом демоне.</div>
+<div class="kicker" style="margin-top:20px">ТВОЙ ПРОЦЕНТ</div><div class="entry"><input id="percent" type="number" min="0" max="100" placeholder="Например, 1" disabled><button class="btn primary" id="save" disabled>OK</button></div><div class="notice" id="saveMsg">После достижения цели откроется следующий ролл.</div></section>
+<section class="panel"><div class="history-head"><div class="kicker">ИСТОРИЯ РОЛЛОВ</div><button class="btn secondary" id="reset" style="padding:8px 10px;font-size:10px">СБРОС</button></div><div class="history" id="history"><div class="empty">Пока ничего не выпало</div></div></section>
+</aside></div>
+<div class="foot">Fan-made challenge • Geometry Dash is owned by RobTop Games</div>
+</main>
+<script>
+const API='https://gdbrowser.com/api/search/*?diff=-2&count=500';
+const tiers=[{id:1,name:'Easy Demon',cls:'easy'},{id:2,name:'Medium Demon',cls:'medium'},{id:3,name:'Hard Demon',cls:'hard'},{id:4,name:'Insane Demon',cls:'insane'},{id:5,name:'Extreme Demon',cls:'extreme'}];
+let data=JSON.parse(localStorage.getItem('gdDemonRollSave')||'null')||{target:1,current:null,history:[],completed:false};
+let busy=false;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('gdDemonRollSave',JSON.stringify(data));render()}
+function render(){
+ $('target').textContent=data.target+'%';$('progressText').textContent=data.current?`Уровень: ${data.current.name}. Нужно выбить минимум ${data.target}%.`:'Сначала получи 1% на первом демоне.';
+ $('bar').style.width=Math.min(100,(data.target-1)/99*100)+'%';
+ $('roll').disabled=busy||!!data.current&&!data.completed;
+ $('percent').disabled=!data.current||data.completed;$('save').disabled=!data.current||data.completed;
+ $('percent').value=data.current?.progress??'';
+ $('history').innerHTML=data.history.length?data.history.slice().reverse().map((x,i)=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${esc(x.difficulty)} · ${esc(x.author||'Unknown')}</small></div><b>${x.progress}%</b></div>`).join(''):'<div class="empty">Пока ничего не выпало</div>';
+ if(data.current){showLevel(data.current);$('state').textContent=data.completed?'ЦЕЛЬ ВЫПОЛНЕНА':'ТЕКУЩИЙ УРОВЕНЬ';}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showLevel(l){
+ const t=tiers.find(x=>l.difficulty?.toLowerCase().includes(x.name.toLowerCase()))||tiers[0];
+ $('name').textContent=l.name;$('creator').textContent='by '+(l.author||'Unknown creator');
+ $('diff').textContent=l.difficulty||t.name;$('diff').className='difficulty '+t.cls;
+ $('stats').innerHTML=`<span>ID: <b>${l.id}</b></span><span>Цель: <b>${data.target}%</b></span><span>Лайки: <b>${Number(l.likes||0).toLocaleString('ru-RU')}</b></span>`;
+ $('open').disabled=false;$('open').onclick=()=>window.open('https://gdbrowser.com/'+l.id,'_blank','noopener');
+}
+async function roll(){
+ if(busy||data.current&&!data.completed)return;
+ busy=true;$('roll').disabled=true;$('result').classList.add('rolling');$('state').textContent='SEARCHING THE SERVERS...';$('message').textContent='Ищем случайный оценённый Demon-уровень...';$('message').className='notice';
+ try{
+   const tier=tiers[Math.floor(Math.random()*tiers.length)];
+   const url=API+'&demonFilter='+tier.id+'&page='+Math.floor(Math.random()*Math.max(1,120));
+   const res=await fetch(url);if(!res.ok)throw new Error('Сервер каталога ответил ошибкой '+res.status);
+   const arr=await res.json();if(!Array.isArray(arr)||!arr.length)throw new Error('Не удалось получить уровни этой сложности. Попробуй ещё раз.');
+   const level=arr[Math.floor(Math.random()*arr.length)];
+   if(!level||!level.id||!level.name)throw new Error('Каталог вернул некорректный ответ. Попробуй ещё раз.');
+   data.current={...level,progress:0};data.completed=false;$('percent').value='';$('message').textContent='Уровень выпал! Теперь постарайся пройти хотя бы '+data.target+'%.';
+   $('state').textContent='DEMON SELECTED';$('cube').style.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--cyan');persist();
+ }catch(e){$('message').textContent=e.message+' Если API временно недоступен, подожди немного.';$('message').className='notice error';}
+ finally{busy=false;$('result').classList.remove('rolling');render()}
+}
+function saveProgress(){
+ if(!data.current||data.completed)return;
+ const v=Number($('percent').value);
+ if(!Number.isInteger(v)||v<0||v>100){$('saveMsg').textContent='Введи целое число от 0 до 100.';return}
+ data.current.progress=v;
+ if(v>=data.target){
+   data.history.push({...data.current});data.current=null;data.target=Math.min(100,data.target+1);data.completed=true;
+   $('saveMsg').textContent=data.target===100?'Все цели пройдены!':'Отлично! Следующая цель — '+data.target+'%. Теперь можно роллить новый уровень.';
+ }else{$('saveMsg').textContent=`Пока ${v}%. Нужно ещё ${data.target-v}% до цели.`}
+ persist();
+ if(data.completed){$('state').textContent='GOAL CLEARED';$('name').textContent='LEVEL COMPLETED!';$('creator').textContent='Готов к следующему демону?';$('diff').textContent='+'+(data.target-1)+'% PROGRESS';$('open').disabled=true;}
+}
+$('roll').addEventListener('click',roll);$('save').addEventListener('click',saveProgress);
+$('percent').addEventListener('keydown',e=>{if(e.key==='Enter')saveProgress()});
+$('reset').addEventListener('click',()=>{if(confirm('Сбросить весь прогресс и историю?')){data={target:1,current:null,history:[],completed:false};persist();$('name').textContent='ТВОЙ ДЕМОН ЖДЁТ';$('creator').textContent='Нажми ROLL DEMON, чтобы начать';$('diff').textContent='??? DEMON';$('diff').className='difficulty';$('stats').innerHTML='Уровень: — · Цель: 1%';$('state').textContent='READY PLAYER?';$('open').disabled=true;$('saveMsg').textContent='После достижения цели откроется следующий ролл.'}});
+render();
+</script></body></html>
